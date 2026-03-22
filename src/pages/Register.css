@@ -1,0 +1,45 @@
+/* Most styles are shared with Login.css, plus these extras */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.register-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1024px;
+  background-color: var(--surface-container-lowest);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 26, 64, 0.06);
+}
+
+@media (min-width: 768px) {
+  .register-card {
+    flex-direction: row;
+  }
+  .brand-side {
+    width: 50%;
+  }
+  .form-side {
+    width: 50%;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.half {
+  flex: 1;
+}
+
+/* Rest of the styling is shared with Login.css */

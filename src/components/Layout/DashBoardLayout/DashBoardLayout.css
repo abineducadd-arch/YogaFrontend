@@ -1,0 +1,79 @@
+.dashboard-layout {
+  min-height: 100vh;
+  background-color: var(--surface);
+}
+
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(247, 249, 251, 0.8);
+  backdrop-filter: blur(20px);
+  z-index: 50;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.dashboard-header .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-family: var(--font-headline);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid var(--outline-variant);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+
+.dashboard-main {
+  padding: 2rem 0;
+}

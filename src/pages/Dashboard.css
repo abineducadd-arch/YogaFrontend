@@ -1,0 +1,366 @@
+.dashboard-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+
+.welcome-text h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  font-family: var(--font-headline);
+  color: var(--on-surface);
+  margin-bottom: 0.25rem;
+}
+
+.welcome-text p {
+  color: var(--on-surface-variant);
+}
+
+.health-score .score-badge {
+  background: var(--primary-fixed);
+  border-radius: 2rem;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--on-primary-fixed);
+}
+
+.score-badge strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-left: 0.5rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--surface-container-lowest);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 12px 40px rgba(0, 26, 64, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 60px rgba(0, 26, 64, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: var(--font-headline);
+  margin-bottom: 1rem;
+}
+
+.view-all {
+  color: var(--primary);
+  font-size: 0.875rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.quick-actions {
+  grid-column: span 3;
+}
+
+.actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+
+.action-btn.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.action-btn.secondary {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.action-btn.tertiary {
+  background: var(--tertiary-fixed);
+  color: var(--on-tertiary-fixed);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+.appointments {
+  grid-column: span 5;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appointment-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: var(--surface-container-low);
+  border-radius: 1rem;
+  transition: background 0.2s;
+}
+
+.appointment-date {
+  text-align: center;
+  width: 3rem;
+  background: var(--surface-container);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+}
+
+.appointment-date .day {
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+
+.appointment-date .month {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--outline);
+}
+
+.appointment-details {
+  flex: 1;
+}
+
+.appointment-details h4 {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.appointment-details p {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.appointment-details .time {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.status {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 1rem;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.status.pending {
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+}
+
+.status.confirmed {
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+
+.records {
+  grid-column: span 4;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--surface-container-low);
+  border-radius: 1rem;
+}
+
+.record-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--surface-container);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-details {
+  flex: 1;
+}
+
+.record-details h4 {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.record-details p {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.record-details span {
+  font-size: 0.7rem;
+  color: var(--outline);
+}
+
+.download-btn {
+  color: var(--primary);
+}
+
+.wellness {
+  grid-column: span 4;
+}
+
+.insight-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.insight-score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.insight-score .score {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.insight-score .label {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.insight-text {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin-bottom: 1rem;
+}
+
+.next-checkup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--surface-container-low);
+  border-radius: 1rem;
+  margin-top: 1rem;
+}
+
+.next-checkup p {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.next-checkup strong {
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.specialties {
+  grid-column: span 5;
+}
+
+.specialties-grid {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.specialty {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  background: var(--surface-container-low);
+  border-radius: 1rem;
+  transition: transform 0.2s;
+}
+
+.specialty:hover {
+  transform: translateY(-4px);
+  background: var(--primary-fixed);
+}
+
+.specialty span:first-child {
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.specialty span:not(:first-child) {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.specialty small {
+  font-size: 0.7rem;
+  color: var(--outline);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--outline);
+  font-size: 0.875rem;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.25rem;
+  color: var(--outline);
+}
