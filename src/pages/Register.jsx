@@ -8,7 +8,7 @@ const Register = () => {
   const navigate = useNavigate();
   const [role, setRole] = useState("patient");
   const [specializations, setSpecializations] = useState([]);
-  
+
   const [formData, setFormData] = useState({
     first_name: "",
     last_name: "",
@@ -136,8 +136,10 @@ const Register = () => {
         else if (errors.password) setError(errors.password[0]);
         else if (errors.doctor_profile) {
           const doctorErrors = errors.doctor_profile;
-          if (doctorErrors.specialization_id) setError(doctorErrors.specialization_id[0]);
-          else if (doctorErrors.consultation_fee) setError(doctorErrors.consultation_fee[0]);
+          if (doctorErrors.specialization_id)
+            setError(doctorErrors.specialization_id[0]);
+          else if (doctorErrors.consultation_fee)
+            setError(doctorErrors.consultation_fee[0]);
           else setError("Invalid doctor profile data");
         } else {
           setError("Registration failed. Please try again.");
@@ -151,303 +153,309 @@ const Register = () => {
   };
 
   return (
-    <PublicLayout>
-      <div className="register-container">
-        <div className="register-card">
-          <div className="brand-side">
-            <div className="brand-content">
-              <div className="brand-label">The Medical Hub</div>
-              <h1>
-                Join the <br />
-                community of <br />
-                <span>healers.</span>
-              </h1>
-            </div>
-            <div className="trust-badge">
-              <div className="badge">
-                <span className="material-symbols-outlined">verified_user</span>
-                <div>
-                  <p>Secure Patient Portal</p>
-                  <small>Encrypted healthcare records with 256-bit security standards.</small>
-                </div>
-              </div>
-              <div className="testimonial">
-                <div className="avatars">
-                  <img src="/placeholder-avatar1.jpg" alt="Doctor" />
-                  <img src="/placeholder-avatar2.jpg" alt="Doctor" />
-                  <img src="/placeholder-avatar3.jpg" alt="Nurse" />
-                </div>
-                <p>Trusted by over 12,000 clinicians worldwide.</p>
+    <div className="register-container">
+      <div className="register-card">
+        <div className="brand-side">
+          <div className="brand-content">
+            <div className="brand-label">The Medical Hub</div>
+            <h1>
+              Join the <br />
+              community of <br />
+              <span>healers.</span>
+            </h1>
+          </div>
+          <div className="trust-badge">
+            <div className="badge">
+              <span className="material-symbols-outlined">verified_user</span>
+              <div>
+                <p>Secure Patient Portal</p>
+                <small>
+                  Encrypted healthcare records with 256-bit security standards.
+                </small>
               </div>
             </div>
-            <div className="bg-pattern"></div>
+            <div className="testimonial">
+              <div className="avatars">
+                <img src="/placeholder-avatar1.jpg" alt="Doctor" />
+                <img src="/placeholder-avatar2.jpg" alt="Doctor" />
+                <img src="/placeholder-avatar3.jpg" alt="Nurse" />
+              </div>
+              <p>Trusted by over 12,000 clinicians worldwide.</p>
+            </div>
+          </div>
+          <div className="bg-pattern"></div>
+        </div>
+
+        <div className="form-side">
+          <div className="tabs">
+            <Link to="/login" className="tab">
+              Login
+            </Link>
+            <button className="active">Register</button>
           </div>
 
-          <div className="form-side">
-            <div className="tabs">
-              <Link to="/login">
-                <button>Login</button>
-              </Link>
-              <Link className="active" to="/register">
-                <button>Register</button>
-              </Link>
-            </div>
+          <div className="form-container">
+            <h2>Create an account</h2>
+            <p>Start your journey to better health today.</p>
 
-            <div className="form-container">
-              <h2>Create an account</h2>
-              <p>Start your journey to better health today.</p>
+            <form onSubmit={handleSubmit}>
+              <div className="role-toggle">
+                <button
+                  type="button"
+                  className={role === "patient" ? "active" : ""}
+                  onClick={() => setRole("patient")}
+                >
+                  Patient
+                </button>
+                <button
+                  type="button"
+                  className={role === "doctor" ? "active" : ""}
+                  onClick={() => setRole("doctor")}
+                >
+                  Doctor
+                </button>
+              </div>
 
-              <form onSubmit={handleSubmit}>
-                <div className="role-toggle">
-                  <button
-                    type="button"
-                    className={role === "patient" ? "active" : ""}
-                    onClick={() => setRole("patient")}
-                  >
-                    Patient
-                  </button>
-                  <button
-                    type="button"
-                    className={role === "doctor" ? "active" : ""}
-                    onClick={() => setRole("doctor")}
-                  >
-                    Doctor
-                  </button>
-                </div>
-
-                <div className="row">
-                  <div className="input-group half">
-                    <label>First Name</label>
-                    <div className="input-icon">
-                      <span className="material-symbols-outlined">person</span>
-                      <input
-                        type="text"
-                        name="first_name"
-                        value={formData.first_name}
-                        onChange={handleChange}
-                        placeholder="John"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <div className="input-group half">
-                    <label>Last Name</label>
-                    <div className="input-icon">
-                      <span className="material-symbols-outlined">person</span>
-                      <input
-                        type="text"
-                        name="last_name"
-                        value={formData.last_name}
-                        onChange={handleChange}
-                        placeholder="Doe"
-                        required
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="input-group">
-                  <label>Email Address</label>
+              <div className="row">
+                <div className="input-group half">
+                  <label>First Name</label>
                   <div className="input-icon">
-                    <span className="material-symbols-outlined">mail</span>
+                    <span className="material-symbols-outlined">person</span>
                     <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
+                      type="text"
+                      name="first_name"
+                      value={formData.first_name}
                       onChange={handleChange}
-                      placeholder="name@clinicalsanctuary.com"
+                      placeholder="John"
                       required
                     />
                   </div>
                 </div>
-
-                <div className="input-group">
-                  <label>Phone Number</label>
+                <div className="input-group half">
+                  <label>Last Name</label>
                   <div className="input-icon">
-                    <span className="material-symbols-outlined">phone</span>
+                    <span className="material-symbols-outlined">person</span>
                     <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
+                      type="text"
+                      name="last_name"
+                      value={formData.last_name}
                       onChange={handleChange}
-                      placeholder="+1 234 567 8900"
+                      placeholder="Doe"
+                      required
                     />
                   </div>
                 </div>
+              </div>
 
-                <div className="row">
-                  <div className="input-group half">
-                    <label>Password</label>
-                    <div className="input-icon">
-                      <span className="material-symbols-outlined">lock</span>
-                      <input
-                        type="password"
-                        name="password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        placeholder="••••••••"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <div className="input-group half">
-                    <label>Confirm Password</label>
-                    <div className="input-icon">
-                      <span className="material-symbols-outlined">lock</span>
-                      <input
-                        type="password"
-                        name="confirm_password"
-                        value={formData.confirm_password}
-                        onChange={handleChange}
-                        placeholder="••••••••"
-                        required
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="input-group">
-                  <label>Date of Birth (optional)</label>
-                  <div className="input-icon">
-                    <span className="material-symbols-outlined">cake</span>
-                    <input
-                      type="date"
-                      name="date_of_birth"
-                      value={formData.date_of_birth}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                {role === "doctor" && (
-                  <>
-                    <div className="input-group">
-                      <label>Specialization</label>
-                      <div className="input-icon">
-                        <span className="material-symbols-outlined">medical_services</span>
-                        <select
-                          name="specialization_id"
-                          value={doctorData.specialization_id}
-                          onChange={handleDoctorChange}
-                          required
-                        >
-                          <option value="">Select Specialization</option>
-                          {specializations.map((spec) => (
-                            <option key={spec.id} value={spec.id}>
-                              {spec.name}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div className="input-group">
-                      <label>Qualifications</label>
-                      <div className="input-icon">
-                        <span className="material-symbols-outlined">school</span>
-                        <input
-                          type="text"
-                          name="qualifications"
-                          value={doctorData.qualifications}
-                          onChange={handleDoctorChange}
-                          placeholder="MD, PhD, etc."
-                          required
-                        />
-                      </div>
-                    </div>
-
-                    <div className="row">
-                      <div className="input-group half">
-                        <label>Experience (Years)</label>
-                        <div className="input-icon">
-                          <span className="material-symbols-outlined">timeline</span>
-                          <input
-                            type="number"
-                            name="experience_years"
-                            value={doctorData.experience_years}
-                            onChange={handleDoctorChange}
-                            placeholder="e.g., 5"
-                            required
-                          />
-                        </div>
-                      </div>
-                      <div className="input-group half">
-                        <label>Consultation Fee ($)</label>
-                        <div className="input-icon">
-                          <span className="material-symbols-outlined">payments</span>
-                          <input
-                            type="number"
-                            name="consultation_fee"
-                            value={doctorData.consultation_fee}
-                            onChange={handleDoctorChange}
-                            placeholder="e.g., 150"
-                            required
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="input-group">
-                      <label>Bio (Optional)</label>
-                      <div className="input-icon textarea-icon">
-                        <span className="material-symbols-outlined">description</span>
-                        <textarea
-                          name="bio"
-                          value={doctorData.bio}
-                          onChange={handleDoctorChange}
-                          rows="3"
-                          placeholder="Tell patients about your approach and expertise..."
-                        />
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                <div className="checkbox-group">
+              <div className="input-group">
+                <label>Email Address</label>
+                <div className="input-icon">
+                  <span className="material-symbols-outlined">mail</span>
                   <input
-                    type="checkbox"
-                    id="terms"
-                    checked={agreeTerms}
-                    onChange={(e) => setAgreeTerms(e.target.checked)}
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="name@clinicalsanctuary.com"
+                    required
                   />
-                  <label htmlFor="terms">
-                    I agree to the <a href="#">Terms of Service</a> and{" "}
-                    <a href="#">Privacy Policy</a>
-                  </label>
                 </div>
-
-                {error && <div className="error-message">{error}</div>}
-
-                <button type="submit" className="submit-btn" disabled={loading}>
-                  {loading ? "Creating account..." : "Create Account"}
-                </button>
-              </form>
-
-              <div className="divider">
-                <span>Or continue with</span>
               </div>
 
-              <div className="social-buttons">
-                <button className="social-btn">
-                  <img src="/google-icon.svg" alt="Google" />
-                  Google
-                </button>
-                <button className="social-btn">
-                  <img src="/apple-icon.svg" alt="Apple" />
-                  Apple ID
-                </button>
+              <div className="input-group">
+                <label>Phone Number</label>
+                <div className="input-icon">
+                  <span className="material-symbols-outlined">phone</span>
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+1 234 567 8900"
+                  />
+                </div>
               </div>
+
+              <div className="row">
+                <div className="input-group half">
+                  <label>Password</label>
+                  <div className="input-icon">
+                    <span className="material-symbols-outlined">lock</span>
+                    <input
+                      type="password"
+                      name="password"
+                      value={formData.password}
+                      onChange={handleChange}
+                      placeholder="••••••••"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="input-group half">
+                  <label>Confirm Password</label>
+                  <div className="input-icon">
+                    <span className="material-symbols-outlined">lock</span>
+                    <input
+                      type="password"
+                      name="confirm_password"
+                      value={formData.confirm_password}
+                      onChange={handleChange}
+                      placeholder="••••••••"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="input-group">
+                <label>Date of Birth (optional)</label>
+                <div className="input-icon">
+                  <span className="material-symbols-outlined">cake</span>
+                  <input
+                    type="date"
+                    name="date_of_birth"
+                    value={formData.date_of_birth}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              {role === "doctor" && (
+                <>
+                  <div className="input-group">
+                    <label>Specialization</label>
+                    <div className="input-icon">
+                      <span className="material-symbols-outlined">
+                        medical_services
+                      </span>
+                      <select
+                        name="specialization_id"
+                        value={doctorData.specialization_id}
+                        onChange={handleDoctorChange}
+                        required
+                      >
+                        <option value="">Select Specialization</option>
+                        {specializations.map((spec) => (
+                          <option key={spec.id} value={spec.id}>
+                            {spec.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="input-group">
+                    <label>Qualifications</label>
+                    <div className="input-icon">
+                      <span className="material-symbols-outlined">school</span>
+                      <input
+                        type="text"
+                        name="qualifications"
+                        value={doctorData.qualifications}
+                        onChange={handleDoctorChange}
+                        placeholder="MD, PhD, etc."
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="row">
+                    <div className="input-group half">
+                      <label>Experience (Years)</label>
+                      <div className="input-icon">
+                        <span className="material-symbols-outlined">
+                          timeline
+                        </span>
+                        <input
+                          type="number"
+                          name="experience_years"
+                          value={doctorData.experience_years}
+                          onChange={handleDoctorChange}
+                          placeholder="e.g., 5"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className="input-group half">
+                      <label>Consultation Fee ($)</label>
+                      <div className="input-icon">
+                        <span className="material-symbols-outlined">
+                          payments
+                        </span>
+                        <input
+                          type="number"
+                          name="consultation_fee"
+                          value={doctorData.consultation_fee}
+                          onChange={handleDoctorChange}
+                          placeholder="e.g., 150"
+                          required
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="input-group">
+                    <label>Bio (Optional)</label>
+                    <div className="input-icon textarea-icon">
+                      <span className="material-symbols-outlined">
+                        description
+                      </span>
+                      <textarea
+                        name="bio"
+                        value={doctorData.bio}
+                        onChange={handleDoctorChange}
+                        rows="3"
+                        placeholder="Tell patients about your approach and expertise..."
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <div className="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  checked={agreeTerms}
+                  onChange={(e) => setAgreeTerms(e.target.checked)}
+                />
+                <label htmlFor="terms">
+                  I agree to the <a href="#">Terms of Service</a> and{" "}
+                  <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+
+              {error && <div className="error-message">{error}</div>}
+
+              <button type="submit" className="submit-btn" disabled={loading}>
+                {loading ? "Creating account..." : "Create Account"}
+              </button>
+            </form>
+
+            <div className="divider">
+              <span>Or continue with</span>
             </div>
 
-            <div className="terms">
-              <p>
-                Already have an account? <Link to="/login">Sign in</Link>
-              </p>
+            <div className="social-buttons">
+              <button className="social-btn">
+                <img src="/google-icon.svg" alt="Google" />
+                Google
+              </button>
+              <button className="social-btn">
+                <img src="/apple-icon.svg" alt="Apple" />
+                Apple ID
+              </button>
             </div>
+          </div>
+
+          <div className="terms">
+            <p>
+              Already have an account? <Link to="/login">Sign in</Link>
+            </p>
           </div>
         </div>
       </div>
-    </PublicLayout>
+    </div>
   );
 };
 

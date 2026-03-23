@@ -9,11 +9,13 @@ import DoctorProfile from './pages/DoctorProfile';
 import Appointments from './pages/Appointments';
 import MedicalRecords from './pages/MedicalRecords';
 import Profile from './pages/Profile';
+import Home from './pages/Home';
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/" element={<Home/>}/>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route element={<ProtectedRoute />}>

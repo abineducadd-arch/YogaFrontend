@@ -1,12 +1,12 @@
-/* Most styles are shared with Login.css, plus these extras */
+/* Register.css – Fully responsive version */
+
 .register-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1rem;
+  min-height: 100vh;
+  background-color: var(--surface);
+  padding: 1rem;
 }
 
 .register-card {
@@ -20,11 +20,23 @@
   box-shadow: 0 12px 40px rgba(0, 26, 64, 0.06);
 }
 
+/* Brand side – hidden on mobile, visible on tablet+ */
+.brand-side {
+  display: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  padding: 2rem;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
 @media (min-width: 768px) {
   .register-card {
     flex-direction: row;
   }
   .brand-side {
+    display: flex;
     width: 50%;
   }
   .form-side {
@@ -32,14 +44,425 @@
   }
 }
 
-.row {
+.brand-content {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.brand-side h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--on-primary);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .brand-side h1 {
+    font-size: 2.5rem;
+  }
+}
+
+.brand-side h1 span {
+  color: var(--primary-fixed);
+}
+
+.trust-badge {
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.badge span {
+  color: var(--primary-fixed);
+}
+
+.badge p {
+  color: var(--on-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.badge small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+}
+
+.testimonial {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.75rem;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatars img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  border: 2px solid var(--primary);
+  object-fit: cover;
+  margin-left: -0.5rem;
+}
+
+.avatars img:first-child {
+  margin-left: 0;
+}
+
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  pointer-events: none;
+  background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCci7wgog-94crvakfRJRa0TCLkRzdW79Vul5UUbt6qlzY_WK3HPs43nx3oPH3X7dtnykjWeVQry5R-kwltfaMWGfQzUExBLbWs5zKOWsg-xVeWK6F3P-DGlw8OABlvL0WIQIcI46XNND9yQE-4r0NJMmI16fC_PQpuucfjH_wbGtVJYpwxO6jyMeJaEzcfkXlq9rZpPy9dFQc3FlE2xTGFAO2XOvAytpH4Sv0EYkaPl3OYwvnD7FlTwx871TANU9I61MEedCUXS5Sq');
+  background-size: cover;
+}
+
+/* Form side – responsive */
+.form-side {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 640px) {
+  .form-side {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .form-side {
+    padding: 3rem;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid var(--surface-container);
+  margin-bottom: 1.5rem;
+}
+
+.tabs button,
+.tab {
+  background: none;
+  border: none;
+  padding-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.tabs button.active,
+.tab.active {
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom: 2px solid var(--primary);
+}
+
+.tab {
+  color: var(--outline);
+}
+
+.tab:hover {
+  color: var(--on-surface);
+}
+
+.form-container h2 {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.form-container p {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin-bottom: 1rem;
+}
+
+.role-toggle {
+  background-color: var(--surface-container-low);
+  padding: 0.25rem;
+  border-radius: 9999px;
+  display: flex;
+  margin-bottom: 1rem;
+  gap: 0.25rem;
+}
+
+.role-toggle button {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.role-toggle button.active {
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  color: var(--primary);
+}
+
+/* Row for two columns */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .row {
+    flex-direction: row;
+    gap: 1rem;
+  }
 }
 
 .half {
   flex: 1;
 }
 
-/* Rest of the styling is shared with Login.css */
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--outline);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.input-icon {
+  position: relative;
+}
+
+.input-icon span {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--outline);
+  font-size: 1.25rem;
+}
+
+.input-icon input,
+.input-icon select,
+.input-icon textarea {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 3rem;
+  background-color: var(--surface-container-low);
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+
+.input-icon select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.input-icon textarea {
+  resize: vertical;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.textarea-icon span {
+  top: 1rem;
+  transform: none;
+}
+
+.input-icon input:focus,
+.input-icon select:focus,
+.input-icon textarea:focus {
+  outline: none;
+  background-color: white;
+  box-shadow: 0 0 0 2px rgba(0, 63, 135, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.checkbox-group input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+}
+
+.checkbox-group label {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.checkbox-group a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  padding: 1rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(0, 63, 135, 0.2);
+  margin: 1rem 0;
+  border: none;
+  cursor: pointer;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: var(--primary-container);
+  transform: scale(0.98);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background-color: var(--error-container);
+  color: var(--on-error-container);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  background-color: var(--surface-container);
+}
+
+.divider span {
+  background-color: var(--surface-container-lowest);
+  padding: 0 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--outline);
+  position: relative;
+  z-index: 1;
+}
+
+.social-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (min-width: 640px) {
+  .social-buttons {
+    flex-direction: row;
+  }
+}
+
+.social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--surface-container);
+  border-radius: 0.75rem;
+  background: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.social-btn img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.social-btn:hover {
+  background-color: var(--surface-container-low);
+}
+
+.terms {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--outline);
+  margin-top: 1rem;
+}
+
+.terms a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
