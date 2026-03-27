@@ -1,0 +1,255 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--outline-variant);
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background-color: rgba(247, 249, 251, 0.9);
+}
+
+.navbar-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.navbar-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-family: var(--font-headline);
+}
+
+/* Desktop navigation */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--on-surface-variant);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+  padding: 0.5rem 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+/* Search form */
+.search-form {
+  margin-left: 1rem;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--surface-container-low);
+  border-radius: 2rem;
+  transition: background 0.2s;
+}
+
+.search-wrapper:focus-within {
+  background-color: white;
+  box-shadow: 0 0 0 2px rgba(0, 63, 135, 0.2);
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--outline);
+  font-size: 1.25rem;
+  pointer-events: none;
+}
+
+.search-input {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0.75rem 0.5rem 2.5rem;
+  font-size: 0.875rem;
+  width: 200px;
+  outline: none;
+  color: var(--on-surface);
+}
+
+.search-input:focus {
+  background: transparent;
+}
+
+.search-submit {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+  margin-right: 0.25rem;
+}
+
+.search-submit:hover {
+  transform: scale(0.98);
+}
+
+/* User menu */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  font-weight: 500;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid var(--outline-variant);
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+
+/* Hamburger menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 110;
+}
+
+.menu-toggle span {
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary);
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 1rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background-color: var(--surface);
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2rem;
+    gap: 1.5rem;
+    transition: left 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    z-index: 99;
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    left: 0;
+  }
+
+  .nav-links a {
+    font-size: 1.125rem;
+    padding: 0.75rem;
+    width: 100%;
+    text-align: center;
+    border-radius: 0.5rem;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background-color: var(--surface-container-low);
+    border-bottom: none;
+  }
+
+  /* Search form inside mobile menu */
+  .search-form {
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  .search-wrapper {
+    width: 100%;
+  }
+
+  .search-input {
+    flex: 1;
+    width: auto;
+  }
+
+  .user-menu {
+    position: absolute;
+    right: 4rem;
+  }
+
+  .user-name {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-logo {
+    font-size: 1rem;
+  }
+
+  .logout-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .user-menu {
+    right: 3rem;
+  }
+}

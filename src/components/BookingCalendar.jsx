@@ -16,8 +16,9 @@ const BookingCalendar = ({ doctorId }) => {
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
-  // Fetch available dates for the current month
+  // Fetch available dates – only if doctorId exists
   useEffect(() => {
+    if (!doctorId) return;
     const fetchAvailableDates = async () => {
       try {
         const response = await api.get(`/doctors/${doctorId}/available-dates/`, {
@@ -32,31 +33,27 @@ const BookingCalendar = ({ doctorId }) => {
     fetchAvailableDates();
   }, [year, month, doctorId]);
 
-  // Fetch time slots when a date is selected
+  // Fetch time slots – only if doctorId and selectedDate exist
   useEffect(() => {
-    if (selectedDate) {
-      const fetchTimeSlots = async () => {
-        setLoading(true);
-        setError("");
-        try {
-          const formattedDate = selectedDate.toISOString().split("T")[0];
-          const response = await api.get(`/doctors/${doctorId}/available-slots/`, {
-            params: { date: formattedDate },
-          });
-          setTimeSlots(response.data.slots || []);
-          setSelectedTime(null);
-        } catch (err) {
-          console.error("Failed to fetch time slots", err);
-          setError("Could not load time slots.");
-        } finally {
-          setLoading(false);
-        }
-      };
-      fetchTimeSlots();
-    } else {
-      setTimeSlots([]);
-      setSelectedTime(null);
-    }
+    if (!doctorId || !selectedDate) return;
+    const fetchTimeSlots = async () => {
+      setLoading(true);
+      setError("");
+      try {
+        const formattedDate = selectedDate.toISOString().split("T")[0];
+        const response = await api.get(`/doctors/${doctorId}/available-slots/`, {
+          params: { date: formattedDate },
+        });
+        setTimeSlots(response.data.slots || []);
+        setSelectedTime(null);
+      } catch (err) {
+        console.error("Failed to fetch time slots", err);
+        setError("Could not load time slots.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTimeSlots();
   }, [selectedDate, doctorId]);
 
   const handlePrevMonth = () => {
@@ -91,7 +88,6 @@ const BookingCalendar = ({ doctorId }) => {
         time: selectedTime,
       });
       setSuccess("Appointment booked successfully!");
-      // Optionally reset form or notify parent
       setSelectedDate(null);
       setSelectedTime(null);
       setTimeout(() => setSuccess(""), 3000);
@@ -101,6 +97,21 @@ const BookingCalendar = ({ doctorId }) => {
       setSubmitting(false);
     }
   };
+
+  // If no doctorId provided, show a placeholder
+  if (!doctorId) {
+    return (
+      <div className="booking-calendar-widget">
+        <div className="calendar-header">
+          <h3>Select a Doctor</h3>
+        </div>
+        <div className="empty-calendar">
+          <span className="material-symbols-outlined">person_search</span>
+          <p>Choose a doctor to see available appointments</p>
+        </div>
+      </div>
+    );
+  }
 
   // Generate calendar days
   const firstDay = new Date(year, month, 1).getDay();

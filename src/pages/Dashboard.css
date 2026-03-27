@@ -9,6 +9,8 @@
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .welcome-text h1 {
@@ -140,6 +142,7 @@
   background: var(--surface-container-low);
   border-radius: 1rem;
   transition: background 0.2s;
+  flex-wrap: wrap;
 }
 
 .appointment-date {
@@ -318,6 +321,7 @@
   gap: 1rem;
   justify-content: space-between;
   margin-top: 1rem;
+  flex-wrap: wrap;
 }
 
 .specialty {
@@ -363,4 +367,148 @@
   padding: 4rem;
   font-size: 1.25rem;
   color: var(--outline);
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .dashboard-container {
+    padding: 0 1rem;
+  }
+  
+  .dashboard-grid {
+    gap: 1rem;
+  }
+  
+  .card {
+    padding: 1.25rem;
+  }
+  
+  .welcome-text h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .quick-actions,
+  .appointments,
+  .records,
+  .wellness,
+  .specialties {
+    grid-column: span 1;
+  }
+  
+  .dashboard-container {
+    padding: 0 1rem;
+  }
+  
+  .welcome-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .welcome-text h1 {
+    font-size: 1.5rem;
+  }
+  
+  .health-score .score-badge {
+    padding: 0.5rem 1rem;
+  }
+  
+  .score-badge strong {
+    font-size: 1rem;
+  }
+  
+  .appointment-item {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  
+  .appointment-date {
+    width: 2.5rem;
+  }
+  
+  .appointment-details {
+    flex: 2;
+    min-width: 150px;
+  }
+  
+  .specialties-grid {
+    gap: 0.75rem;
+  }
+  
+  .specialty {
+    min-width: 100px;
+  }
+  
+  .specialty span:first-child {
+    font-size: 1.5rem;
+  }
+  
+  .insight-score .score {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1rem;
+  }
+  
+  .appointment-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .appointment-date {
+    width: auto;
+    display: flex;
+    gap: 0.5rem;
+    background: none;
+    padding: 0;
+  }
+  
+  .appointment-date .day,
+  .appointment-date .month {
+    display: inline;
+  }
+  
+  .appointment-date .month {
+    margin-left: 0.25rem;
+  }
+  
+  .record-item {
+    flex-wrap: wrap;
+  }
+  
+  .specialties-grid {
+    flex-direction: column;
+  }
+  
+  .specialty {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    padding: 0.75rem;
+  }
+  
+  .specialty span:first-child {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+  }
+  
+  .specialty span:not(:first-child) {
+    margin-bottom: 0;
+  }
+  
+  .specialty small {
+    margin-left: 0.5rem;
+  }
 }

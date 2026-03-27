@@ -10,6 +10,10 @@ import Appointments from './pages/Appointments';
 import MedicalRecords from './pages/MedicalRecords';
 import Profile from './pages/Profile';
 import Home from './pages/Home';
+import Messages from './pages/Messages';
+import HelpCenter from './pages/HelpCenter';
+import Settings from './pages/Settings';
+import BookAppointment from './components/Appointments/BookAppointment';
 function App() {
   return (
     <BrowserRouter>
@@ -25,8 +29,13 @@ function App() {
             <Route path="/appointments" element={<Appointments />} />
             <Route path="/medical-records" element={<MedicalRecords />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path='/messages' element={<Messages/>}/>
+            <Route path='/help-center' element={<HelpCenter/>}/>
+            <Route path='/settings' element={<Settings/>}/>
+            <Route path="/book-appointment" element={<BookAppointment />} />
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" />} />
+          
         </Routes>
       </AuthProvider>
     </BrowserRouter>

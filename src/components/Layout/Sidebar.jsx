@@ -49,7 +49,7 @@ const Sidebar = () => {
           <span className="material-symbols-outlined">mail</span>
           Messages
         </Link>
-        <Link to="/profile" className={isActive('/profile') ? 'active' : ''}>
+        <Link to="/settings" className={isActive('/profile') ? 'active' : ''}>
           <span className="material-symbols-outlined">settings</span>
           Settings
         </Link>
@@ -58,7 +58,7 @@ const Sidebar = () => {
         <button className="btn-book-appointment" onClick={() => navigate('/doctors')}>
           Book Appointment
         </button>
-        <Link to="/help" className="sidebar-help">
+        <Link to="/help-center" className="sidebar-help">
           <span className="material-symbols-outlined">help</span>
           Help Center
         </Link>

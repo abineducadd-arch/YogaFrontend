@@ -4,6 +4,7 @@ import DashboardLayout from '../components/Layout/DashBoardLayout/DashBoardLayou
 import api from '../services/api';
 import { useAuth } from '../store/AuthContext';
 import './Dashboard.css';
+import Navbar from '../components/Navbar';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -47,8 +48,9 @@ const Dashboard = () => {
   }
 
   return (
-    <DashboardLayout>
+    
       <div className="dashboard-container">
+      <Navbar/>
         {/* Welcome Section */}
         <div className="welcome-section">
           <div className="welcome-text">
@@ -70,7 +72,7 @@ const Dashboard = () => {
           <div className="card quick-actions">
             <h3>Quick Actions</h3>
             <div className="actions-list">
-              <Link to="/doctors" className="action-btn primary">
+              <Link to="/appointments" className="action-btn primary">
                 <span className="material-symbols-outlined">add_circle</span>
                 Book Appointment
               </Link>
@@ -187,7 +189,7 @@ const Dashboard = () => {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    
   );
 };
 
